@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Каталог телефонов{% endblock %}
+
+{% block content %}
+    <div class="header mb-4">
+        <h1><a href="{% url 'catalog' %}" class="text-decoration-none">Каталог</a></h1>
+    </div>
+
+    <div class="sort-block mb-4">
+        <div class="btn-group" role="group">
+            <a href="?sort=name" class="btn btn-outline-secondary {% if sort == 'name' %}active{% endif %}">
+                По названию
+            </a>
+            <a href="?sort=min_price" class="btn btn-outline-secondary {% if sort == 'min_price' %}active{% endif %}">
+                Сначала дешевые
+            </a>
+            <a href="?sort=max_price" class="btn btn-outline-secondary {% if sort == 'max_price' %}active{% endif %}">
+                Сначала дорогие
+            </a>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for phone in phones %}
+        <div class="col">
+            <div class="card h-100">
+                <img src="{{ phone.image }}" class="card-img-top p-3" alt="{{ phone.name }}" style="height: 300px; object-fit: contain;">
+                <div class="card-body">
+                    <h5 class="card-title">{{ phone.name }}</h5>
+                    <p class="card-text">Цена: {{ phone.price }} ₽</p>
+                </div>
+                <div class="card-footer bg-white">
+                    <a href="{% url 'product' phone.slug %}" class="btn btn-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

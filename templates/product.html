@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ phone.name }}{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="header mb-4">
+            <h1>{{ phone.name }}</h1>
+            <a href="{% url 'catalog' %}" class="btn btn-outline-secondary mt-2">
+                ← Назад в каталог
+            </a>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="phone-image-container text-center mb-4">
+                    <img src="{{ phone.image }}"
+                         alt="{{ phone.name }}"
+                         class="img-fluid rounded shadow"
+                         style="max-height: 500px;">
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">{{ phone.name }}</h3>
+
+                        <div class="phone-specs mt-4">
+                            <div class="spec-item mb-3">
+                                <h5 class="text-primary">Цена:</h5>
+                                <p class="fs-4">{{ phone.price }} ₽</p>
+                            </div>
+
+                            <div class="spec-item mb-3">
+                                <h5 class="text-primary">Дата выхода:</h5>
+                                <p>{{ phone.release_date|date:"d.m.Y" }}</p>
+                            </div>
+
+                            <div class="spec-item mb-3">
+                                <h5 class="text-primary">Поддержка LTE:</h5>
+                                <p>
+                                    {% if phone.lte_exists %}
+                                        <span class="text-success">✓ Есть</span>
+                                    {% else %}
+                                        <span class="text-danger">✗ Нет</span>
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <button class="btn btn-primary me-md-2">
+                                <i class="material-icons align-middle">shopping_cart</i>
+                                Купить
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="material-icons align-middle">favorite_border</i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .phone-image-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .spec-item {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+{% endblock %}
